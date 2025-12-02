@@ -40,7 +40,7 @@ foreach ($days as $day) {
 
     // Проверяем, есть ли предыдущий день в данных
     if (!isset($byDay[$prevDay])) {
-        // нет предыдущего дня — данные отсутствуют для вычисления Δ
+        // нет предыдущего дня - данные отсутствуют для вычисления
         $status = 'missing';
     } else {
         $prev = $byDay[$prevDay];
@@ -49,16 +49,15 @@ foreach ($days as $day) {
             $status = 'missing';
         } else {
             // Вычисляем приращения:
-            // ΔV1 = V1_current - V1_previous
-            // ΔV2 = V2_current - V2_previous
+            // V1_current - V1_previous
+            // V2_current - V2_previous
             $deltaV1 = $current['v1'] - $prev['v1'];
             $deltaV2 = $current['v2'] - $prev['v2'];
 
-            // Защита от деления на ноль (если ΔV1 == 0)
+            // Защита от деления на ноль
             if ($deltaV1 == 0.0) {
                 $status = 'divide_by_zero';
             } else {
-                // Формула: ((ΔV1 - ΔV2) / ΔV1) * 100%
                 $rawPercent = (($deltaV1 - $deltaV2) / $deltaV1) * 100.0;
                 // Округлим до 2 знаков для отображения
                 $percent = round($rawPercent, 2);
@@ -67,7 +66,7 @@ foreach ($days as $day) {
         }
     }
 
-    // Определим, нужно ли подсвечивать: по условию — значения с погрешностью больше 7.4 окрашиваются.
+    // Определим, нужно ли подсвечивать: по условию - значения с погрешностью больше 7.4 окрашиваются.
     $highlight = false;
     if ($status === 'ok' && is_numeric($percent)) {
         if (abs($percent) > THRESHOLD) {
@@ -88,7 +87,6 @@ foreach ($days as $day) {
 }
 
 // Передаём в шаблон (templates/table.php)
-// templates не должны содержать бизнес-логику — только рендеринг подготовленного массива $rows
 require __DIR__ . '/templates/header.php';
 require __DIR__ . '/templates/table.php';
 require __DIR__ . '/templates/footer.php';
